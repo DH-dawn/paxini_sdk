@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paxini-lab-sdk"
+version = "1.0"
+description = "Independent USB drivers for PX6D and PX6AX GEN4 high-speed boards"
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5,<4"]
+readme = "README.md"
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6,<7"]
+
+[project.scripts]
+paxini = "paxini_sdk.cli.main:main"
+
+[tool.setuptools]
+packages = ["paxini_sdk", "paxini_sdk.cli", "paxini_sdk.gui", "paxini_sdk.px6d", "paxini_sdk.gen4"]
+package-dir = {paxini_sdk = "src"}
+
+[tool.setuptools.package-data]
+paxini_sdk = ["py.typed"]
